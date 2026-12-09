@@ -23,15 +23,10 @@ export function SplitHeadline({ text, className }: { text: string; className?: s
     <h1 className={className} aria-label={text}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]" aria-hidden>
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <span className="word-in" style={{ ["--d" as string]: `${0.15 + i * 0.06}s` }}>
             {w}
             {i < words.length - 1 ? " " : ""}
-          </motion.span>
+          </span>
         </span>
       ))}
     </h1>

@@ -5,6 +5,7 @@ import Extras from "@/components/Extras";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
 import ExperienceIndex from "@/components/ExperienceIndex";
 import Nav from "@/components/Nav";
+import Contents from "@/components/Contents";
 
 export const revalidate = 60;
 
@@ -24,6 +25,7 @@ export default async function Home() {
       <Extras email={c.email} />
       <ProgressBar />
       <Nav name={c.name} />
+      <Contents />
 
       {/* ───────── Masthead ───────── */}
       <section className="mx-auto max-w-[1320px] px-5 pt-6 md:px-10 md:pt-8">
@@ -61,10 +63,10 @@ export default async function Home() {
             text={c.headline}
             className="serif text-[11vw] font-medium leading-[0.98] tracking-[-0.03em] md:text-[6.4vw] xl:text-[92px]"
           />
-          <Reveal delay={0.7}>
+          <div className="hero-in" style={{ ["--d" as string]: "0.7s" }}>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)] md:text-xl">{c.subhead}</p>
-          </Reveal>
-          <Reveal delay={0.85}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.85s" }}>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#features" className="group inline-flex items-center gap-3 rounded-full bg-[var(--fg)] px-6 py-3.5 text-sm text-[var(--bg)] transition hover:bg-[var(--accent)]">
                 Read the case studies <span className="transition group-hover:translate-y-0.5">↓</span>
@@ -73,9 +75,9 @@ export default async function Home() {
                 Résumé (PDF)
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
-        <Reveal delay={0.4} className="md:col-span-4">
+        <div className="hero-in md:col-span-4" style={{ ["--d" as string]: "0.4s" }}>
           <figure className="relative mx-auto w-full max-w-[340px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[var(--card)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,7 +97,7 @@ export default async function Home() {
               {c.name}, photographed between two sprints.
             </figcaption>
           </figure>
-        </Reveal>
+        </div>
       </section>
 
       {/* ───────── Ticker ───────── */}
