@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import Extras from "@/components/Extras";
+import AskBot from "@/components/AskBot";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
 import ExperienceIndex from "@/components/ExperienceIndex";
 import Nav from "@/components/Nav";
@@ -23,6 +24,7 @@ export default async function Home() {
     <main id="top" className="relative overflow-x-clip">
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} />
+      <AskBot content={c} />
       <ProgressBar />
       <Nav name={c.name} />
       <Contents />
