@@ -1,7 +1,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Public values (safe to ship): project URL and publishable key. Env vars override them.
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://wabwirmejlvqorsjzokv.supabase.co";
+const key =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_22Rk7EVml531j6SPcZ6T1A_k8ijAoMz";
 
 export const supabaseConfigured = Boolean(url && key);
 
