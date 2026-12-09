@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./core.css";
+
+:root {
+  --bg: #f3eee4;
+  --paper: #f8f4ec;
+  --fg: #161310;
+  --muted: #6b6359;
+  --accent: #d2451e;
+  --card: #ebe4d6;
+  --line: #d8cfbf;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-ink: #161310;
+  --color-paper: #f3eee4;
+  --color-accent: #d2451e;
+  --color-muted: #6b6359;
+  --color-line: #d8cfbf;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: #fff; }
+
+/* subtle paper grain */
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 70; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.serif { font-family: var(--font-display); font-variation-settings: "SOFT" 50, "opsz" 144; }
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left; font-size: 5.2em; line-height: .82; padding: .06em .12em 0 0; color: var(--accent); font-weight: 600;
+}
+.rule { border-top: 1px solid var(--fg); }
+.rule-2 { border-top: 3px double var(--fg); }
+
+.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.spin-slow { animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+.ulink:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .spin-slow { animation: none; }
+  html { scroll-behavior: auto; }
+}
