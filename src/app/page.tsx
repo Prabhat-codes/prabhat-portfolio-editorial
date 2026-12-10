@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import Extras from "@/components/Extras";
@@ -242,43 +243,45 @@ export default async function Home() {
           <div className="mt-16 grid gap-6 md:grid-cols-2">
             {featured.map((b, i) => (
               <Reveal key={b.name} delay={(i % 2) * 0.08}>
-                <a
-                  href={b.href || undefined}
-                  target={b.href ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className={`group relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden border border-[var(--fg)] bg-[var(--bg)] p-8 transition-all duration-500 md:p-10 ${b.href ? "hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--fg)]" : ""}`}
-                >
+                <BuildPopup build={b} className="h-full">
+                <div className="group relative flex h-full flex-col overflow-hidden border border-[var(--fg)] bg-[var(--bg)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--fg)]">
+                  {b.image && (
+                    <div className="aspect-[16/8] overflow-hidden border-b border-[var(--fg)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={b.image} alt={`Screenshot of ${b.name}`} loading="lazy" className="h-full w-full object-cover object-top grayscale-[30%] transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col justify-between p-8 md:p-10">
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">{b.category} · {b.year}</span>
                     {b.href ? (
-                      <span className="grid h-10 w-10 place-items-center rounded-full border border-[var(--fg)] transition group-hover:rotate-45 group-hover:bg-[var(--accent)] group-hover:text-white group-hover:border-[var(--accent)]">↗</span>
+                      <span className="grid h-10 w-10 place-items-center rounded-full border border-[var(--fg)] transition group-hover:bg-[var(--accent)] group-hover:text-white group-hover:border-[var(--accent)]">+</span>
                     ) : (
                       <span className="rounded-full bg-[var(--card)] px-3 py-1 text-[11px] text-[var(--muted)]">Private build</span>
                     )}
                   </div>
-                  <div className="mt-16">
+                  <div className="mt-8">
                     <h3 className="serif text-4xl leading-none md:text-5xl">{b.name}</h3>
                     <p className="serif mt-3 text-xl italic text-[var(--accent)]">{b.tagline}</p>
                     <p className="mt-4 max-w-md leading-relaxed text-[var(--muted)]">{b.description}</p>
                     <p className="mt-6 text-xs uppercase tracking-widest">{b.stack.join(" · ")}</p>
                   </div>
-                </a>
+                  </div>
+                </div>
+                </BuildPopup>
               </Reveal>
             ))}
           </div>
           <div className="mt-16 border-t border-[var(--fg)]">
             {rest.map((b) => (
               <Reveal key={b.name}>
-                <a
-                  href={b.href || undefined}
-                  target={b.href ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className="group grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-[var(--line)] py-6 md:grid-cols-[1.2fr_2fr_auto]"
-                >
+                <BuildPopup build={b}>
+                <div className="group grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-[var(--line)] py-6 md:grid-cols-[1.2fr_2fr_auto]">
                   <span className="serif text-2xl transition group-hover:translate-x-2 group-hover:text-[var(--accent)]">{b.name}</span>
                   <span className="col-span-2 row-start-2 text-[var(--muted)] md:col-span-1 md:row-start-auto">{b.description}</span>
-                  <span className="col-start-2 row-start-1 text-sm md:col-start-auto md:row-start-auto">{b.href ? "Visit ↗" : b.year}</span>
-                </a>
+                  <span className="col-start-2 row-start-1 text-sm md:col-start-auto md:row-start-auto">{b.href ? "Visit ↗" : "More +"}</span>
+                </div>
+                </BuildPopup>
               </Reveal>
             ))}
           </div>
