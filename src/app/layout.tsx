@@ -10,6 +10,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prabhat-portfolio-editorial.vercel.app"),
+  alternates: { types: { "text/markdown": "/prabhat.md" } },
   title: "Prabhat Namdharani · Product",
   description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur.",
   openGraph: { title: "Prabhat Namdharani · Product", description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur." },
