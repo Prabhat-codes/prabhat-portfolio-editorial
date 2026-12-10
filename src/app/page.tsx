@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import Extras from "@/components/Extras";
@@ -51,8 +52,8 @@ export default async function Home() {
         </div>
         <div className="rule" />
         <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] uppercase tracking-[0.18em]">
-          <span>Engineer · MBA · Builder</span>
-          <span className="text-[var(--accent)]">● {c.openTo}</span>
+          <span>Engineering · Marketing · Product</span>
+          <span>{c.location}</span>
         </div>
         <div className="rule" />
       </section>
@@ -373,13 +374,13 @@ export default async function Home() {
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Off the record</p>
-            <h2 className="serif mt-4 text-5xl tracking-tight md:text-7xl">The person behind the CV</h2>
+            <h2 className="serif mt-4 text-5xl tracking-tight md:text-7xl">The person behind the work</h2>
           </Reveal>
-          <div className="mt-14 grid grid-cols-1 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
             {c.life.map((l, i) => (
               <Reveal key={l.title} delay={(i % 3) * 0.06} className="h-full">
                 <div className="group h-full bg-[var(--paper)] p-8">
-                  <span className="inline-block text-4xl transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125">{l.emoji}</span>
+                  <span className="inline-block text-[var(--accent)] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125"><Icon name={l.icon} size={36} /></span>
                   <p className="serif mt-5 text-2xl">{l.title}</p>
                   <p className="mt-2 text-[var(--muted)]">{l.detail}</p>
                 </div>
