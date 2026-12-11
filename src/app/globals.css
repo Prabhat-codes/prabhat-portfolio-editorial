@@ -103,3 +103,6 @@ html.dark img { filter: brightness(.92); }
 .paper-lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
 .paper-lift:hover { transform: translateY(-4px) rotate(-.25deg); box-shadow: 0 1px 0 var(--line), 0 18px 30px -18px rgba(22,19,16,.35); }
 html.dark .paper-lift:hover { box-shadow: 0 1px 0 var(--line), 0 18px 30px -18px rgba(0,0,0,.8); }
+
+/* Engraved art flips to cream ink in the evening edition (red stays red) */
+html.dark .ink-art { filter: invert(.92) hue-rotate(180deg) saturate(1.2); }

@@ -413,9 +413,13 @@ export default async function Home() {
       <section id="contact" className="mx-auto max-w-[1320px] px-5 pb-10 pt-16 md:px-10 md:pt-24">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Classifieds</p>
-          <h2 className="serif mt-4 text-[16vw] font-medium leading-[0.88] tracking-[-0.04em] md:text-[11vw] xl:text-[160px]">
-            Let&apos;s build<br /> something<span className="italic text-[var(--accent)]"> good.</span>
-          </h2>
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="serif mt-4 text-[16vw] font-medium leading-[0.88] tracking-[-0.04em] md:text-[11vw] xl:text-[160px]">
+              Let&apos;s build<br /> something<span className="italic text-[var(--accent)]"> good.</span>
+            </h2>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/art/pen-roadmap.svg" alt="" aria-hidden className="ink-art hidden w-[22vw] max-w-[300px] shrink-0 -rotate-3 transition-transform duration-700 hover:rotate-0 md:block" loading="lazy" />
+          </div>
         </Reveal>
         <div className="mt-14 grid gap-10 border-t border-[var(--fg)] pt-10 md:grid-cols-3">
           <Reveal>
@@ -437,7 +441,7 @@ export default async function Home() {
             </div>
           </Reveal>
         </div>
-        <div className="rule-2 mt-20" />
+        <div className="rule-2 mt-12" />
         <footer className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-[var(--muted)]">
           <span>© {new Date().getFullYear()} {c.name}. Set in Fraunces &amp; Inter.</span>
           <span>Printed in Jamshedpur, on the internet.</span>
