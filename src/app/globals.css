@@ -137,3 +137,9 @@ html.dark .ink-art { filter: invert(.92) hue-rotate(180deg) saturate(1.2); }
 
 /* Nav: the section on screen keeps its underline */
 .ulink[data-active] { background-size: 100% 1px; color: var(--accent); }
+
+/* Touch screens: invisible 44px tap areas on small header controls (looks unchanged) */
+@media (pointer: coarse) {
+  header a, header button { position: relative; }
+  header a::before, header button::before { content: ""; position: absolute; inset: -6px -4px; min-height: 44px; }
+}
