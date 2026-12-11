@@ -134,3 +134,6 @@ html.dark .ink-art { filter: invert(.92) hue-rotate(180deg) saturate(1.2); }
   img { max-width: 100% !important; }
   @page { margin: 14mm; }
 }
+
+/* Nav: the section on screen keeps its underline */
+.ulink[data-active] { background-size: 100% 1px; color: var(--accent); }
