@@ -4,6 +4,7 @@ import Edition from "@/components/Edition";
 import InkCursor from "@/components/InkCursor";
 import Puzzle from "@/components/Puzzle";
 import InkMark from "@/components/InkMark";
+import { glossify } from "@/lib/glossify";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
@@ -160,7 +161,7 @@ export default async function Home() {
           {c.heroStats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} className={`px-5 py-12 md:px-8 md:py-16 ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-[var(--line)]`}>
               <Counter value={s.value} className="serif block text-5xl font-medium tracking-tight md:text-7xl" />
-              <p className="mt-3 text-sm leading-snug">{s.label}</p>
+              <p className="mt-3 text-sm leading-snug">{glossify(s.label)}</p>
               {s.detail && <p className="mt-1 text-xs text-[var(--muted)]">{s.detail}</p>}
             </Reveal>
           ))}
@@ -310,7 +311,7 @@ export default async function Home() {
               <div className="border-t-4 border-[var(--fg)] pt-6">
                 <p className="text-xs uppercase tracking-widest text-[var(--muted)]">{l.period}</p>
                 <h3 className="serif mt-3 text-3xl">{l.role}</h3>
-                <p className="mt-1 italic text-[var(--accent)]">{l.org}</p>
+                <p className="mt-1 italic text-[var(--accent)]">{glossify(l.org)}</p>
                 <ul className="mt-6 space-y-3 text-[15px] leading-relaxed">
                   {l.points.map((p) => <li key={p}>— {p}</li>)}
                 </ul>
@@ -336,7 +337,7 @@ export default async function Home() {
                 <ul className="space-y-4">
                   {c.achievements.filter((a) => a.category === g).map((a) => (
                     <li key={a.title} className="border-b border-[var(--line)] pb-4">
-                      <p className="serif text-xl leading-snug">{a.title}</p>
+                      <p className="serif text-xl leading-snug">{glossify(a.title)}</p>
                       <p className="mt-1 text-sm text-[var(--muted)]">{a.detail} · {a.year}</p>
                     </li>
                   ))}
