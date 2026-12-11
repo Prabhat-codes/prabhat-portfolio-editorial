@@ -23,6 +23,7 @@ export default function Gloss({ term, children }: { term: string; children: Reac
         onClick={() => setOpen((o) => !o)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
+        onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
         aria-expanded={open}
         className="cursor-help underline decoration-[var(--accent)] decoration-dotted decoration-2 underline-offset-4"
       >
