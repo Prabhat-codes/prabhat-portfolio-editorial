@@ -9,6 +9,7 @@ import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
 import Extras from "@/components/Extras";
+import SelectShare from "@/components/SelectShare";
 import AskBot from "@/components/AskBot";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
 import ExperienceIndex from "@/components/ExperienceIndex";
@@ -33,6 +34,7 @@ export default async function Home() {
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} resumeUrl={c.resumeUrl} />
+      <SelectShare name={c.name} />
       <AskBot content={c} />
       <ProgressBar />
       <InkCursor />
