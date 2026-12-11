@@ -32,7 +32,7 @@ export default async function Home() {
       <TabTitle titles={{ top: "Prabhat · Front page", story: "The lede · Prabhat", features: "Features · Prabhat", career: "The archive · Prabhat", workshop: "Workshop · Prabhat", honours: "Honours · Prabhat", puzzle: "The puzzle · Prabhat", contact: "Letters · Prabhat" }} away={"Stop the press!"} />
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
-      <Extras email={c.email} />
+      <Extras email={c.email} resumeUrl={c.resumeUrl} />
       <AskBot content={c} />
       <ProgressBar />
       <InkCursor />
