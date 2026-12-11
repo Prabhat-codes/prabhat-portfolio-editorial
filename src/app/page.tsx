@@ -2,6 +2,7 @@ import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import Edition from "@/components/Edition";
 import InkCursor from "@/components/InkCursor";
+import Puzzle from "@/components/Puzzle";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
@@ -28,7 +29,7 @@ export default async function Home() {
 
   return (
     <main id="top" className="relative overflow-x-clip">
-      <TabTitle titles={{ top: "Prabhat · Front page", story: "The lede · Prabhat", features: "Features · Prabhat", career: "The archive · Prabhat", workshop: "Workshop · Prabhat", honours: "Honours · Prabhat", contact: "Letters · Prabhat" }} away={"Stop the press!"} />
+      <TabTitle titles={{ top: "Prabhat · Front page", story: "The lede · Prabhat", features: "Features · Prabhat", career: "The archive · Prabhat", workshop: "Workshop · Prabhat", honours: "Honours · Prabhat", puzzle: "The puzzle · Prabhat", contact: "Letters · Prabhat" }} away={"Stop the press!"} />
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} />
@@ -317,7 +318,7 @@ export default async function Home() {
       </section>
 
       {/* ───────── Honours ───────── */}
-      <section id="honours" className="border-t border-[var(--fg)] bg-[var(--card)] py-24 md:py-32">
+      <section id="honours" className="border-t border-[var(--fg)] bg-[var(--card)] py-16 md:py-20">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
@@ -380,7 +381,7 @@ export default async function Home() {
       </section>
 
       {/* ───────── Off the record ───────── */}
-      <section className="border-y border-[var(--fg)] bg-[var(--paper)] py-24 md:py-32">
+      <section className="border-y border-[var(--fg)] bg-[var(--paper)] py-16 md:py-20">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Off the record</p>
@@ -398,7 +399,7 @@ export default async function Home() {
             ))}
           </div>
           <Reveal>
-            <p className="serif mx-auto mt-20 max-w-3xl text-center text-3xl italic leading-snug md:text-5xl">
+            <p className="serif mx-auto mt-14 max-w-3xl text-center text-3xl italic leading-snug md:text-5xl">
               &ldquo;{c.quote.text}&rdquo;
               <span className="mt-4 block font-sans text-sm not-italic text-[var(--muted)]">— {c.quote.by}</span>
             </p>
@@ -407,7 +408,9 @@ export default async function Home() {
       </section>
 
       {/* ───────── Contact ───────── */}
-      <section id="contact" className="mx-auto max-w-[1320px] px-5 pb-10 pt-24 md:px-10 md:pt-36">
+      <Puzzle />
+
+      <section id="contact" className="mx-auto max-w-[1320px] px-5 pb-10 pt-16 md:px-10 md:pt-24">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Classifieds</p>
           <h2 className="serif mt-4 text-[16vw] font-medium leading-[0.88] tracking-[-0.04em] md:text-[11vw] xl:text-[160px]">
