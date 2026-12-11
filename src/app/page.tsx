@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import Edition from "@/components/Edition";
+import InkCursor from "@/components/InkCursor";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
@@ -33,6 +34,7 @@ export default async function Home() {
       <Extras email={c.email} />
       <AskBot content={c} />
       <ProgressBar />
+      <InkCursor />
       <Nav name={c.name} />
       <Contents />
 

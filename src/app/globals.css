@@ -89,3 +89,5 @@ html.dark {
 html.dark body::before { mix-blend-mode: screen; opacity: .18; }
 html.dark img { filter: brightness(.92); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (pointer: fine) { html.ink-cursor, html.ink-cursor * { cursor: none !important; } html.ink-cursor input, html.ink-cursor textarea { cursor: text !important; } }
