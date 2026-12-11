@@ -69,3 +69,23 @@ body::before {
 .word-in { display: inline-block; animation: wordIn .9s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
 @keyframes wordIn { from { transform: translateY(110%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-in, .word-in { animation: none; } }
+
+/* Evening edition (dark): ink paper, cream type, warmer red */
+html.dark {
+  --bg: #15120f;
+  --paper: #1c1814;
+  --fg: #f0e8da;
+  --muted: #a89e8f;
+  --accent: #ff6b3d;
+  --card: #241f1a;
+  --line: #3a322a;
+  --color-ink: #f0e8da;
+  --color-paper: #15120f;
+  --color-accent: #ff6b3d;
+  --color-muted: #a89e8f;
+  --color-line: #3a322a;
+  color-scheme: dark;
+}
+html.dark body::before { mix-blend-mode: screen; opacity: .18; }
+html.dark img { filter: brightness(.92); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

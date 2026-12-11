@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Edition from "./Edition";
 
 const items = [
   ["Story", "#story"],
@@ -34,7 +35,10 @@ export default function Nav({ name }: { name: string }) {
             ))}
             <Link href="/blog" className="ulink">Writing</Link>
           </nav>
-          <button className="text-sm md:hidden" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Menu"}</button>
+          <div className="flex items-center gap-3">
+            <Edition compact />
+            <button className="text-sm md:hidden" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Menu"}</button>
+          </div>
         </div>
         {open && (
           <nav className="flex flex-col border-t border-[var(--line)] px-5 py-4 md:hidden">

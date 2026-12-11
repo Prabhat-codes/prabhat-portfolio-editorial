@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
+import Edition from "@/components/Edition";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
@@ -41,7 +42,7 @@ export default async function Home() {
           <span className="hidden sm:inline">{today}</span>
           <span className="sm:hidden">Vol. 27</span>
           <span className="hidden md:inline">The Product Edition · Vol. 27</span>
-          <span>{c.location}</span>
+          <Edition />
         </div>
         <div className="rule-2 mt-3" />
         <div className="flex items-end justify-between gap-6 py-4 md:py-6">
