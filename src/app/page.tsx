@@ -47,9 +47,9 @@ export default async function Home() {
           <span className="hidden md:inline">The Product Edition · Vol. 27</span>
           <Edition />
         </div>
-        <div className="rule-2 mt-3" />
+        <div className="rule-2 press-rule mt-3" style={{ ["--d" as string]: "0.05s" }} />
         <div className="flex items-end justify-between gap-6 py-4 md:py-6">
-          <p className="serif text-[13vw] font-semibold leading-[0.85] tracking-[-0.04em] md:text-[8.6vw] xl:text-[124px]">
+          <p className="press-title serif text-[13vw] font-semibold leading-[0.85] tracking-[-0.04em] md:text-[8.6vw] xl:text-[124px]">
             The Prabhat<span className="text-[var(--accent)]">.</span>
           </p>
           <nav className="hidden flex-col items-end gap-1 pb-2 text-sm lg:flex">
@@ -59,12 +59,12 @@ export default async function Home() {
             <Link className="ulink" href="/blog">Writing</Link>
           </nav>
         </div>
-        <div className="rule" />
-        <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] uppercase tracking-[0.18em]">
+        <div className="rule press-rule" style={{ ["--d" as string]: "0.35s" }} />
+        <div className="hero-in flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] uppercase tracking-[0.18em]" style={{ ["--d" as string]: "0.45s" }}>
           <span>Engineering · Marketing · Product</span>
           <span>{c.location}</span>
         </div>
-        <div className="rule" />
+        <div className="rule press-rule" style={{ ["--d" as string]: "0.5s" }} />
       </section>
 
       {/* ───────── Hero ───────── */}
