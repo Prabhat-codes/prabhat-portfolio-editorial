@@ -3,6 +3,7 @@ import TabTitle from "@/components/TabTitle";
 import Edition from "@/components/Edition";
 import InkCursor from "@/components/InkCursor";
 import Puzzle from "@/components/Puzzle";
+import InkMark from "@/components/InkMark";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { getContent } from "@/lib/data";
@@ -146,7 +147,7 @@ export default async function Home() {
             ))}
             <Reveal>
               <blockquote className="serif my-14 border-l-4 border-[var(--accent)] pl-6 text-3xl italic leading-snug md:text-4xl">
-                &ldquo;A PM who can prototype on a Sunday ships better on Monday.&rdquo;
+                &ldquo;A PM who can prototype on a Sunday <InkMark>ships better on Monday.</InkMark>&rdquo;
               </blockquote>
             </Reveal>
           </div>
@@ -402,7 +403,7 @@ export default async function Home() {
           </div>
           <Reveal>
             <p className="serif mx-auto mt-14 max-w-3xl text-center text-3xl italic leading-snug md:text-5xl">
-              &ldquo;{c.quote.text}&rdquo;
+              &ldquo;<InkMark>{c.quote.text}</InkMark>&rdquo;
               <span className="mt-4 block font-sans text-sm not-italic text-[var(--muted)]">— {c.quote.by}</span>
             </p>
           </Reveal>

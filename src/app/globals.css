@@ -111,3 +111,8 @@ html.dark .ink-art { filter: invert(.92) hue-rotate(180deg) saturate(1.2); }
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 600; padding: .6rem 1rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: .85rem; transition: top .2s; }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Highlighter sweep on key lines */
+.ink-mark { color: inherit; background: linear-gradient(transparent 58%, color-mix(in oklab, var(--accent) 38%, transparent) 58%, color-mix(in oklab, var(--accent) 38%, transparent) 92%, transparent 92%) no-repeat 0 0 / 0% 100%; transition: background-size 1.1s cubic-bezier(.65,0,.35,1); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ink-mark.on { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .ink-mark { transition: none; } }
