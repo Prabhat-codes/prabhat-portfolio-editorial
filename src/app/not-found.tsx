@@ -1,15 +1,14 @@
 import Link from "next/link";
 
+// Error 404, set as a newspaper correction.
 export default function NotFound() {
   return (
-    <main className="core-page grid place-items-center text-center">
-      <div>
-        <p className="core-kicker">Error 404</p>
-        <h1 className="core-title">This page didn&apos;t make the roadmap.</h1>
-        <p style={{ color: "var(--muted)" }}>It was deprioritised, or it never existed. Either way, the good stuff is back home.</p>
-        <Link href="/" className="mt-8 inline-block rounded-full px-6 py-3 font-semibold" style={{ background: "var(--fg)", color: "var(--bg)" }}>
-          ← Take me home
-        </Link>
+    <main className="core-page grid min-h-[80vh] place-items-center">
+      <div className="max-w-xl border-y-2 border-[var(--fg)] py-8">
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Corrections &amp; clarifications · Error 404</p>
+        <h1 className="serif mt-4 text-4xl leading-tight md:text-5xl">An earlier link pointed to a page that does not exist.</h1>
+        <p className="mt-4 text-[var(--muted)]">The editors regret the error. The rest of this edition is where you left it.</p>
+        <Link href="/" className="ulink mt-8 inline-block text-lg">← Back to the front page</Link>
       </div>
     </main>
   );
