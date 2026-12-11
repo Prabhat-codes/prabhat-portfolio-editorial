@@ -11,10 +11,11 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prabhat-portfolio-editorial.vercel.app"),
-  alternates: { types: { "text/markdown": "/prabhat.md" } },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/", types: { "text/markdown": "/prabhat.md" } },
   title: "Prabhat Namdharani · Product",
   description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur.",
-  openGraph: { title: "Prabhat Namdharani · Product", description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur." },
+  openGraph: { type: "profile", firstName: "Prabhat", lastName: "Namdharani", siteName: "Prabhat Namdharani · Product", url: "/", locale: "en_IN", title: "Prabhat Namdharani · Product", description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur." },
 };
 
 export const viewport: Viewport = { themeColor: "#f3eee4" };
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <a href="#top" className="skip-link">Skip to content</a>
         {children}
         <Tracker />
         <Analytics />
