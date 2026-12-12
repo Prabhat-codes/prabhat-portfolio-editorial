@@ -14,6 +14,7 @@ import Extras from "@/components/Extras";
 import SelectShare from "@/components/SelectShare";
 import Letters from "@/components/Letters";
 import NavSpy from "@/components/NavSpy";
+import LocalTime from "@/components/LocalTime";
 import AskBot from "@/components/AskBot";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
 import ExperienceIndex from "@/components/ExperienceIndex";
@@ -432,6 +433,7 @@ export default async function Home() {
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">Write</p>
             <a href={`mailto:${c.email}`} className="ulink serif mt-3 inline-block break-all text-2xl md:text-3xl">{c.email}</a>
+            <LocalTime className="mt-2 text-sm text-[var(--muted)]" />
           </Reveal>
           <Reveal delay={0.06}>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">Call</p>
