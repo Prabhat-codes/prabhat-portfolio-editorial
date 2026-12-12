@@ -448,6 +448,18 @@ export default async function Home() {
             </div>
           </Reveal>
         </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-3" aria-label="Classified ads">
+          {[
+            ["Wanted", "One product manager role, full-time, from 2027. Speaks engineering, customers and P&L. Apply within."],
+            ["For hire", "Two years shipping software at Wells Fargo, now an MBA at XLRI. References on request."],
+            ["Free", "Twenty-minute coffee chats. No slides. Replies within 24 hours."],
+          ].map(([k, t]) => (
+            <div key={k} className="border border-[var(--fg)] p-4">
+              <p className="serif text-xl font-semibold uppercase tracking-wide">{k}.</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{t}</p>
+            </div>
+          ))}
+        </div>
         <div className="mt-12 max-w-3xl"><Letters email={c.email} /></div>
         <div className="rule-2 mt-12" />
         <footer className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-[var(--muted)]">
