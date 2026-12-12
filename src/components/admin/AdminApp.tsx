@@ -9,6 +9,7 @@ import type { Post } from "@/content/types";
 import { getBrowserClient, supabaseConfigured } from "@/lib/supabase";
 import { CONTENT_TABLE, POSTS_TABLE, SITE_KEY } from "@/lib/site";
 import { FieldEditor, prettyLabel, type Json } from "./FieldEditor";
+import LettersInbox from "./LettersInbox";
 
 const ADMIN_EMAILS = (process.env.NEXT_PUBLIC_ADMIN_EMAILS || "prabhat.namdharani@gmail.com")
   .split(",")
@@ -129,7 +130,7 @@ function Login() {
 
 function Dashboard({ email }: { email: string }) {
   const sb = getBrowserClient()!;
-  const [tab, setTab] = useState<"content" | "posts">("content");
+  const [tab, setTab] = useState<"content" | "posts" | "letters">("content");
   return (
     <div className="adm-shell">
       <header className="adm-top">
@@ -139,6 +140,7 @@ function Dashboard({ email }: { email: string }) {
         <nav className="adm-tabs">
           <button className={tab === "content" ? "on" : ""} onClick={() => setTab("content")}>Content</button>
           <button className={tab === "posts" ? "on" : ""} onClick={() => setTab("posts")}>Blog</button>
+          <button className={tab === "letters" ? "on" : ""} onClick={() => setTab("letters")}>Letters</button>
         </nav>
         <div className="adm-row">
           <a className="adm-btn adm-ghost" href="/" target="_blank" rel="noreferrer">View site ↗</a>
@@ -146,7 +148,7 @@ function Dashboard({ email }: { email: string }) {
           <button className="adm-btn" onClick={() => sb.auth.signOut()}>Sign out</button>
         </div>
       </header>
-      {tab === "content" ? <ContentEditor /> : <PostsEditor />}
+      {tab === "content" ? <ContentEditor /> : tab === "posts" ? <PostsEditor /> : <LettersInbox />}
     </div>
   );
 }

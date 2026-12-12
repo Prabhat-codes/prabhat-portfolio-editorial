@@ -20,7 +20,7 @@ export default function Letters({ email }: { email: string }) {
     const sb = getBrowserClient();
     if (!sb) { setState("error"); return; }
     setState("sending");
-    const { error } = await sb.from("editorial_letters").insert({ name: name.trim(), email: from.trim() || null, body: body.trim() });
+    const { error } = await sb.from("v1_editorial_letters").insert({ name: name.trim(), email: from.trim() || null, body: body.trim() });
     if (error) { setState("error"); return; }
     track("Letter sent");
     setState("sent");
