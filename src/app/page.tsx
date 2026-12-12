@@ -15,6 +15,7 @@ import SelectShare from "@/components/SelectShare";
 import Letters from "@/components/Letters";
 import NavSpy from "@/components/NavSpy";
 import LocalTime from "@/components/LocalTime";
+import BackToTop from "@/components/BackToTop";
 import AskBot from "@/components/AskBot";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
 import ExperienceIndex from "@/components/ExperienceIndex";
@@ -40,6 +41,7 @@ export default async function Home() {
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} resumeUrl={c.resumeUrl} />
       <SelectShare name={c.name} />
+      <BackToTop />
       <NavSpy />
       <AskBot content={c} />
       <ProgressBar />
