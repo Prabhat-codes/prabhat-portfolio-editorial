@@ -12,6 +12,7 @@ import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
 import Extras from "@/components/Extras";
 import SelectShare from "@/components/SelectShare";
+import Letters from "@/components/Letters";
 import NavSpy from "@/components/NavSpy";
 import AskBot from "@/components/AskBot";
 import { Counter, ProgressBar, Reveal, SplitHeadline } from "@/components/motion";
@@ -447,6 +448,7 @@ export default async function Home() {
             </div>
           </Reveal>
         </div>
+        <div className="mt-12 max-w-3xl"><Letters email={c.email} /></div>
         <div className="rule-2 mt-12" />
         <footer className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-[var(--muted)]">
           <span>© {new Date().getFullYear()} {c.name}. Set in Fraunces &amp; Inter.</span>
